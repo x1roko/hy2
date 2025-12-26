@@ -12,4 +12,7 @@
         X-Real-IP {remote_host}
         X-Forwarded-For {remote_host}
     }
+    # Если второго проекта пока нет, закомментируй reverse_proxy выше 
+    # и раскомментируй строку ниже для проверки:
+    # respond "Hello from Caddy!" 200
 }
