@@ -1,0 +1,27 @@
+services:
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    # Магия для доступа к localhost хоста:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - DOMAIN=${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443/tcp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+
+  hysteria:
+    image: teddysun/hysteria
+    container_name: hysteria
+    restart: always
+    ports:
+      - "443:8443/udp"
+    volumes:
+      - ./config:/etc/hysteria
+    command: hysteria server -c /etc/hysteria/server.yaml

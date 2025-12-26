@@ -1,0 +1,15 @@
+{
+    acme_ca https://acme-v02.api.letsencrypt.org/directory
+    email admin@{$DOMAIN}
+}
+
+{$DOMAIN} {
+    # host.docker.internal указывает на вашу основную ОС (где запущен порт 5200)
+    reverse_proxy host.docker.internal:5200
+    
+    # Добавляем заголовки, чтобы Gunicorn понимал, что работает через прокси
+    header {
+        X-Real-IP {remote_host}
+        X-Forwarded-For {remote_host}
+    }
+}

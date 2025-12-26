@@ -1,0 +1,19 @@
+listen: :8443
+tls:
+  cert: /etc/hysteria/certs/fullchain.pem
+  key:  /etc/hysteria/certs/privkey.pem
+auth:
+  type: password
+  password: ${AUTH_PASSWORD}
+  serverName: ${DOMAIN}
+masquerade:
+  type: proxy
+  proxy:
+    url: https://${DOMAIN}
+    rewriteHost: true
+resolver:
+  type: https
+  https:
+    addr: 1.1.1.1:443
+    sni: cloudflare-dns.com
+    timeout: 10s
